@@ -12,9 +12,9 @@ A client-side task manager built with vanilla HTML, CSS, and JavaScript. No fram
 
 ## Overview
 
-TaskFlow is a browser-based task manager focused on simplicity and usability. Tasks persist across sessions using `localStorage` — no backend, no account required.
+TaskFlow is a browser-based task manager focused on simplicity and usability. Tasks persist across sessions using `localStorage`, so there is no backend or account.
 
-The goal was to build something genuinely useful using only the web platform: no React, no npm packages, no bundler.
+It uses only the web platform: no React, no npm packages at runtime, no bundler.
 
 ---
 
@@ -63,19 +63,11 @@ The goal was to build something genuinely useful using only the web platform: no
 
 ## Getting started
 
-Clone the repository and open `index.html` in any modern browser:
+Clone the repository and serve the folder. The app uses JavaScript modules, which browsers don't load from a `file://` page:
 
 ```bash
 git clone https://github.com/SultanZhalifa/taskflow.git
 cd taskflow
-open index.html        # macOS
-start index.html       # Windows
-xdg-open index.html    # Linux
-```
-
-No install step is needed to run the app. If you want a local server with live reload, use the [Live Server](https://marketplace.visualstudio.com/items?itemName=ritwickdey.LiveServer) extension in VS Code, or:
-
-```bash
 npx serve .
 ```
 
@@ -136,12 +128,11 @@ _Add screenshots or a demo GIF here._
 
 A few things that would genuinely make this better:
 
-- **Task notes** — expandable description field per task
-- **Labels/categories** — group tasks by project or context
-- **Undo/redo** — history stack for task mutations
-- **PWA support** — service worker for offline use and installability
-- **Unit tests** — Vitest for core logic (add, filter, reorder)
-- **Cloud sync** — optional backend with user accounts
+- **Task notes**: expandable description field per task
+- **Labels/categories**: group tasks by project or context
+- **Undo/redo**: history stack for task mutations
+- **PWA support**: service worker for offline use and installability
+- **Cloud sync**: optional backend with user accounts
 
 ---
 

@@ -9,6 +9,7 @@ import {
     highlightSearch,
     formatDueDate,
     isOverdue,
+    normalizeTask,
 } from './taskUtils.js';
 
 describe('generateId', () => {
@@ -189,5 +190,33 @@ describe('isOverdue', () => {
 
     it('returns false for a date in the future', () => {
         expect(isOverdue('2099-12-31')).toBe(false);
+    });
+});
+
+describe('normalizeTask', () => {
+    it('drops markup smuggled in through the priority or id of an imported file', () => {
+        const task = normalizeTask({
+            id: '"><img src=x onerror=alert(1)>',
+            text: 'Hi',
+            priority: '<img src=x onerror=alert(1)>',
+            dueDate: '<b>',
+        });
+        expect(task.priority).toBe('medium');
+        expect(task.id).toMatch(/^[\w-]+$/);
+        expect(task.dueDate).toBeNull();
+    });
+
+    it('keeps a valid task and rejects one without text', () => {
+        const task = {
+            id: 'a1',
+            text: 'Hi',
+            completed: true,
+            priority: 'high',
+            dueDate: '2026-12-25',
+            createdAt: 'x',
+        };
+        expect(normalizeTask(task)).toEqual(task);
+        expect(normalizeTask({ id: 'a1' })).toBeNull();
+        expect(normalizeTask(null)).toBeNull();
     });
 });

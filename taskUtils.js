@@ -16,6 +16,30 @@ export function createTask(text, priority = 'medium', dueDate = null) {
     };
 }
 
+const PRIORITIES = ['low', 'medium', 'high'];
+
+/**
+ * Rebuild a task from untrusted JSON (an imported file or localStorage), keeping only
+ * known fields with safe values. Returns null when there is no usable text.
+ */
+export function normalizeTask(raw) {
+    if (!raw || typeof raw !== 'object' || typeof raw.text !== 'string' || !raw.text.trim()) {
+        return null;
+    }
+    const validDate =
+        typeof raw.dueDate === 'string' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(raw.dueDate) &&
+        !Number.isNaN(Date.parse(raw.dueDate));
+    return {
+        id: typeof raw.id === 'string' && /^[\w-]{1,64}$/.test(raw.id) ? raw.id : generateId(),
+        text: raw.text.trim().slice(0, 100),
+        completed: raw.completed === true,
+        priority: PRIORITIES.includes(raw.priority) ? raw.priority : 'medium',
+        dueDate: validDate ? raw.dueDate : null,
+        createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date().toISOString(),
+    };
+}
+
 export function filterTasks(tasks, filter, query) {
     let filtered;
     switch (filter) {

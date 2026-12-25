@@ -6,11 +6,10 @@ import {
     highlightSearch,
     formatDueDate,
     isOverdue,
+    normalizeTask,
 } from './taskUtils.js';
 
-// ============================================
 // Constants & Configuration
-// ============================================
 const STORAGE_KEY = 'taskflow_tasks';
 const TOAST_DURATION = 2500;
 const TYPING_SPEED = 35;
@@ -18,9 +17,7 @@ const DELETING_SPEED = 15;
 const PAUSE_AT_END = 800;
 const PAUSE_AT_START = 100;
 
-// ============================================
 // State Management
-// ============================================
 let tasks = [];
 let currentFilter = 'all';
 let searchQuery = '';
@@ -41,9 +38,7 @@ let charIndex = 0;
 let isDeleting = false;
 let typingTimer;
 
-// ============================================
 // DOM Elements
-// ============================================
 const taskForm = document.getElementById('task-form');
 const taskInput = document.getElementById('task-input');
 const taskList = document.getElementById('task-list');
@@ -64,9 +59,7 @@ const countCompleted = document.getElementById('count-completed');
 const exportBtn = document.getElementById('export-btn');
 const importInput = document.getElementById('import-input');
 
-// ============================================
 // Toast Notifications
-// ============================================
 
 function showToast(message, type = 'success') {
     const toast = document.createElement('div');
@@ -80,9 +73,7 @@ function showToast(message, type = 'success') {
     }, TOAST_DURATION);
 }
 
-// ============================================
 // Task Operations
-// ============================================
 
 function addTask(text, priority, dueDate) {
     const trimmedText = text.trim();
@@ -175,9 +166,7 @@ function clearCompleted() {
     showToast(`Cleared ${completedCount} completed ${label}.`, 'danger');
 }
 
-// ============================================
 // Search
-// ============================================
 
 function handleSearch(query) {
     searchQuery = query.toLowerCase().trim();
@@ -193,9 +182,7 @@ function clearSearch() {
     searchInput.focus();
 }
 
-// ============================================
 // Filtering
-// ============================================
 
 function setFilter(filter) {
     currentFilter = filter;
@@ -205,9 +192,7 @@ function setFilter(filter) {
     renderTasks();
 }
 
-// ============================================
 // Local Storage
-// ============================================
 
 function saveTasks() {
     try {
@@ -222,8 +207,7 @@ function loadTasks() {
     try {
         const stored = localStorage.getItem(STORAGE_KEY);
         if (stored) {
-            // Normalize: ensure all tasks have the dueDate field
-            tasks = JSON.parse(stored).map((t) => ({ dueDate: null, ...t }));
+            tasks = JSON.parse(stored).map(normalizeTask).filter(Boolean);
         }
     } catch (error) {
         console.error('Failed to load tasks:', error);
@@ -231,9 +215,7 @@ function loadTasks() {
     }
 }
 
-// ============================================
 // Drag and Drop
-// ============================================
 
 function handleDragStart(e) {
     const li = e.target.closest('.task-item');
@@ -308,9 +290,7 @@ function handleDragEnd(e) {
     draggedTaskId = null;
 }
 
-// ============================================
 // Rendering
-// ============================================
 
 function buildDueDateHtml(task) {
     if (!task.dueDate || task.completed) return '';
@@ -460,9 +440,7 @@ function updateClearButton() {
     clearCompletedBtn.style.display = completedCount > 0 ? 'block' : 'none';
 }
 
-// ============================================
 // Animated Placeholder Text
-// ============================================
 
 function typePlaceholder() {
     const currentText = placeholderTexts[placeholderTextIndex];
@@ -502,9 +480,7 @@ function stopPlaceholderAnimation() {
     placeholderTextIndex = 0;
 }
 
-// ============================================
 // Export & Import
-// ============================================
 
 function exportTasksToJSON() {
     if (tasks.length === 0) {
@@ -538,11 +514,8 @@ function importTasksFromJSON(e) {
                 throw new Error('Expected an array of tasks');
             }
 
-            if (
-                importedData.length > 0 &&
-                (!Object.prototype.hasOwnProperty.call(importedData[0], 'id') ||
-                    !Object.prototype.hasOwnProperty.call(importedData[0], 'text'))
-            ) {
+            const imported = importedData.map(normalizeTask).filter(Boolean);
+            if (importedData.length > 0 && imported.length === 0) {
                 throw new Error('Invalid task structure');
             }
 
@@ -553,7 +526,7 @@ function importTasksFromJSON(e) {
                 }
             }
 
-            tasks = importedData.map((t) => ({ dueDate: null, ...t }));
+            tasks = imported;
             saveTasks();
             renderTasks();
             const label = tasks.length === 1 ? 'task' : 'tasks';
@@ -573,9 +546,7 @@ function importTasksFromJSON(e) {
     reader.readAsText(file);
 }
 
-// ============================================
 // Event Listeners
-// ============================================
 
 taskForm.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -626,9 +597,7 @@ document.addEventListener('keydown', (e) => {
     }
 });
 
-// ============================================
 // Initialization
-// ============================================
 
 function init() {
     loadTasks();

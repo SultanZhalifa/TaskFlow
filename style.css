@@ -4,7 +4,7 @@
    Premium Minimalist Design
    ======================================== */
 
-/* ---------- Reset & Base ---------- */
+/* Reset & Base */
 *,
 *::before,
 *::after {
@@ -77,7 +77,7 @@ body {
     overflow-x: hidden;
 }
 
-/* ---------- Background Decorations ---------- */
+/* Background Decorations */
 .app-container {
     position: relative;
     width: 100%;
@@ -147,7 +147,7 @@ body {
     }
 }
 
-/* ---------- App Card ---------- */
+/* App Card */
 .app-card {
     position: relative;
     z-index: 1;
@@ -176,7 +176,7 @@ body {
     }
 }
 
-/* ---------- Header ---------- */
+/* Header */
 .app-header {
     text-align: center;
     margin-bottom: 28px;
@@ -211,7 +211,7 @@ body {
     letter-spacing: 0.2px;
 }
 
-/* ---------- Search Bar ---------- */
+/* Search Bar */
 .search-wrapper {
     position: relative;
     margin-bottom: 14px;
@@ -278,7 +278,7 @@ body {
     color: var(--text-primary);
 }
 
-/* ---------- Task Input Form ---------- */
+/* Task Input Form */
 .task-form {
     margin-bottom: 18px;
 }
@@ -367,7 +367,7 @@ body {
     transform: scale(0.95);
 }
 
-/* ---------- Task Options Row ---------- */
+/* Task Options Row */
 .task-options {
     display: flex;
     gap: 8px;
@@ -398,7 +398,7 @@ body {
     box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
 }
 
-/* ---------- Due Date Display ---------- */
+/* Due Date Display */
 .task-text-main {
     display: block;
 }
@@ -415,7 +415,7 @@ body {
     font-weight: 500;
 }
 
-/* ---------- Filter Bar ---------- */
+/* Filter Bar */
 .filter-bar {
     display: flex;
     gap: 6px;
@@ -469,7 +469,7 @@ body {
     background: rgba(255, 255, 255, 0.25);
 }
 
-/* ---------- Task List ---------- */
+/* Task List */
 .task-list-container {
     min-height: 120px;
     max-height: 400px;
@@ -499,7 +499,7 @@ body {
     gap: 6px;
 }
 
-/* ---------- Task Item ---------- */
+/* Task Item */
 .task-item {
     display: flex;
     align-items: center;
@@ -715,7 +715,7 @@ body {
     color: var(--danger);
 }
 
-/* ---------- Empty State ---------- */
+/* Empty State */
 .empty-state {
     display: flex;
     flex-direction: column;
@@ -758,7 +758,7 @@ body {
     color: var(--text-muted);
 }
 
-/* ---------- Footer ---------- */
+/* Footer */
 .app-footer {
     display: flex;
     align-items: center;
@@ -797,7 +797,7 @@ body {
     background: rgba(239, 68, 68, 0.06);
 }
 
-/* ---------- Keyboard Shortcuts Hint ---------- */
+/* Keyboard Shortcuts Hint */
 .shortcuts-hint {
     display: flex;
     justify-content: center;
@@ -825,7 +825,7 @@ kbd {
     font-weight: 500;
 }
 
-/* ---------- Toast Notifications ---------- */
+/* Toast Notifications */
 .toast-container {
     position: fixed;
     bottom: 24px;
@@ -901,7 +901,7 @@ kbd {
     border-left: 3px solid var(--info);
 }
 
-/* ---------- Credit ---------- */
+/* Credit */
 .credit {
     text-align: center;
     font-size: 0.73rem;
@@ -912,7 +912,7 @@ kbd {
     letter-spacing: 0.3px;
 }
 
-/* ---------- Drag Handle ---------- */
+/* Drag Handle */
 .drag-handle {
     cursor: grab;
     color: var(--text-muted);
@@ -940,7 +940,7 @@ kbd {
     border-bottom: 2px solid var(--accent-primary) !important;
 }
 
-/* ---------- Search Highlight ---------- */
+/* Search Highlight */
 mark.search-highlight {
     background: rgba(0, 0, 0, 0.12);
     color: inherit;
@@ -948,7 +948,7 @@ mark.search-highlight {
     padding: 0 2px;
 }
 
-/* ---------- Edit Mode Hint ---------- */
+/* Edit Mode Hint */
 .edit-hint {
     display: flex;
     gap: 10px;
@@ -963,7 +963,7 @@ mark.search-highlight {
     gap: 4px;
 }
 
-/* ---------- Dark Mode ---------- */
+/* Dark Mode */
 @media (prefers-color-scheme: dark) {
     :root {
         --bg-primary: #111111;
@@ -999,7 +999,7 @@ mark.search-highlight {
     }
 }
 
-/* ---------- Responsive ---------- */
+/* Responsive */
 @media (max-width: 480px) {
     body {
         padding: 12px;
